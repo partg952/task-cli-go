@@ -14,9 +14,9 @@ func (manager *Manager) Add(task Task) {
 	manager.Tasks = append(manager.Tasks, task)
 }
 func (manager *Manager) SetComplete(taskName string) {
-	for _, v := range manager.Tasks {
-		if v.Name == taskName {
-			v.Completed = true
+	for i := range manager.Tasks {
+		if manager.Tasks[i].Name == taskName {
+			manager.Tasks[i].Completed = true
 		}
 	}
 }
